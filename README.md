@@ -150,7 +150,7 @@ take5/
 │   └── package.json
 ├── e2e/                         # End-to-end tests
 │   └── voting.spec.ts                  # Multi-player voting workflow
-├── Dockerfile                   # Multi-stage Docker build (Node 20 Alpine)
+├── Dockerfile                   # Multi-stage Docker build (Node 24 Alpine)
 ├── docker-compose.yml           # Multi-service stack (app + PostgreSQL)
 ├── .dockerignore
 ├── .env.example                 # Example environment variables
@@ -164,7 +164,7 @@ take5/
 
 ### Prerequisites
 
-- Node.js (version 18 or higher)
+- Node.js (version 24 or higher)
 - npm
 - PostgreSQL (optional, for room persistence)
 
