@@ -8,21 +8,21 @@ test('Multi-user voting flow', async ({ browser }) => {
   await pageA.goto('/');
   
   // Create a room
-  await pageA.click('button:has-text("Neuen Raum erstellen")');
-  await pageA.fill('input[placeholder="Dein Name"]', 'Moderator');
-  await pageA.click('button:has-text("Erstellen")');
+  await pageA.getByRole('button', { name: 'Create new room' }).click();
+  await pageA.fill('input[placeholder="Your name"]', 'Moderator');
+  await pageA.getByRole('button', { name: 'Create', exact: true }).click();
   
   // Wait for room to be created and get URL
   await expect(pageA).toHaveURL(/room=/);
   const roomUrl = pageA.url();
   
   // Add a story
-  await pageA.click('text=Story hinzufügen');
-  await pageA.fill('textarea[placeholder*="Beschreibung"]', 'Test Story');
-  await pageA.click('button:has-text("Hinzufügen")');
+  await pageA.getByRole('button', { name: 'Add story' }).click();
+  await pageA.fill('textarea[placeholder*="description"]', 'Test Story');
+  await pageA.getByRole('button', { name: 'Add', exact: true }).click();
   
   // Select the story for voting
-  await pageA.click('button[title="Zur Abstimmung auswählen"]');
+  await pageA.click('button[title="Select for voting"]');
   
   // --- USER B (Player) ---
   const contextB = await browser.newContext();
@@ -31,8 +31,8 @@ test('Multi-user voting flow', async ({ browser }) => {
   await pageB.goto(roomUrl);
   
   // Join the room
-  await pageB.fill('input[placeholder="Dein Name"]', 'Player 1');
-  await pageB.click('button:has-text("Beitreten")');
+  await pageB.fill('input[placeholder="Your name"]', 'Player 1');
+  await pageB.getByRole('button', { name: 'Join', exact: true }).click();
   
   // Verify both players are visible on Page A
   await expect(pageA.locator('div').filter({ hasText: /^Moderator$/ }).first()).toBeVisible();
@@ -58,13 +58,13 @@ test('Multi-user voting flow', async ({ browser }) => {
   
   // --- HANDLE APPLY POINTS DIALOG ---
   // Moderator (Page A) sees the dialog, need to skip or close it
-  const skipButton = pageA.locator('button:has-text("Überspringen")');
+  const skipButton = pageA.locator('button:has-text("Skip")');
   await expect(skipButton).toBeVisible();
   await skipButton.click();
   
   // --- NEW ROUND ---
   // If it auto-revealed, we still need to start a new round
-  const newRoundButton = pageA.locator('button:has-text("Neue Runde starten")');
+  const newRoundButton = pageA.locator('button:has-text("Start new round")');
   await newRoundButton.click();
   
   // Verify state is reset (no results visible)
